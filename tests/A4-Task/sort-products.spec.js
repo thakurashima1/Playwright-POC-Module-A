@@ -6,7 +6,6 @@ test.describe('A4 - Product Sorting @regression', () => {
 
     let sortingPage;
 
-    // Runs before each test
     test.beforeEach(async ({ page }) => {
 
         sortingPage = new ProductSortingPage(page);
@@ -16,7 +15,8 @@ test.describe('A4 - Product Sorting @regression', () => {
         console.log('Toolshop homepage opened');
     });
 
-    // A4.1 - Name A-Z
+    
+    // Ascending Order - Name A-Z
     test('A4.1 - Sort products by Name A-Z', async () => {
 
         await sortingPage.selectSortingOption('Name (A - Z)');
@@ -26,7 +26,8 @@ test.describe('A4 - Product Sorting @regression', () => {
         console.log('Products sorted by Name A-Z successfully');
     });
 
-    // A4.2 - Name Z-A
+
+    // Descesnding Order - Name Z-A
     test('A4.2 - Sort products by Name Z-A', async () => {
 
         await sortingPage.selectSortingOption('Name (Z - A)');
@@ -35,6 +36,7 @@ test.describe('A4 - Product Sorting @regression', () => {
 
         console.log('Products sorted by Name Z-A successfully');
     });
+
 
     // A4.3 - Price Low-High
     test('A4.3 - Sort products by Price Low-High', async () => {
@@ -46,6 +48,7 @@ test.describe('A4 - Product Sorting @regression', () => {
         console.log('Products sorted by Price Low-High successfully');
     });
 
+    
     // A4.4 - Price High-Low
     test('A4.4 - Sort products by Price High-Low', async () => {
 

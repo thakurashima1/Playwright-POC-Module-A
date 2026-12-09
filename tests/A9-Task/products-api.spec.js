@@ -7,7 +7,7 @@ test('A9.1 - Validate GET Products API response', async ({ request }) => {
 
     const response = await getProducts(request);
 
-    // Validate HTTP status
+    // Validate status
     expect(response.status()).toBe(200);
 
     const responseBody = await response.json();

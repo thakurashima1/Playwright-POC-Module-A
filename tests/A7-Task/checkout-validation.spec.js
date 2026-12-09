@@ -16,6 +16,7 @@ const billingAddress = {
 
 // Common A6 checkout flow
 async function prepareCheckout(page) {
+
   const cartPage = new CartPage(page);
   const checkoutPage = new CheckoutPage(page);
 
@@ -64,15 +65,11 @@ test.describe('A7 - Checkout Validation', () => {
       postalCode: ''
     };
 
+    // Fill billing address with missing postal code
     await checkoutPage.fillBillingAddress(addressWithoutPostalCode);
 
-    await expect(
-      page.getByLabel(/postal code/i)
-    ).toHaveValue('');
-
-    await checkoutPage.proceedFromBillingAddress();
-
-    await checkoutPage.verifyBillingAddressPage();
+    // Verify missing postal code validation
+    await checkoutPage.verifyMissingPostalCodeValidation();
 
     console.log('A7.4 completed successfully');
   });

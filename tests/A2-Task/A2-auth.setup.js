@@ -30,7 +30,8 @@ test('A2 - Register customer, login once and save session', async ({ request, pa
 
     console.log('A2 customer email:', customer.email);
 
-    // STEP 2: Register customer through API
+   
+    
     const registerResponse = await request.post(
         `${apiURL}/users/register`,
         {
@@ -48,14 +49,15 @@ test('A2 - Register customer, login once and save session', async ({ request, pa
         'A2 customer registration should return HTTP 201'
     ).toBe(201);
 
-    // STEP 3: Open login page
+    
+    
     const loginPage = new LoginPage(page);
 
     await loginPage.navigate();
 
     console.log('Toolshop login page opened');
 
-    // STEP 4: Login through UI using the newly registered account
+    
     await loginPage.login(
         customer.email,
         customer.password
@@ -63,22 +65,22 @@ test('A2 - Register customer, login once and save session', async ({ request, pa
 
     console.log('A2 customer login submitted');
 
-    // STEP 5: Verify successful login
+    
     await loginPage.verifySuccessfulLogin();
 
     console.log('A2 customer login successful');
 
-    // STEP 6: Verify authenticated user menu
+    
     await expect(loginPage.navMenu).toBeVisible({
         timeout: 15000
     });
 
-    // STEP 7: Create authentication directory
+   
     fs.mkdirSync(path.dirname(authFile), {
         recursive: true
     });
 
-    // STEP 8: Save authenticated session
+    
     await page.context().storageState({
         path: authFile
     });

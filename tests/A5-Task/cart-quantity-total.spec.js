@@ -55,7 +55,7 @@ test.describe('A5 - Cart Quantity and Total Verification', () => {
       expectedPliersTotal
     );
 
-    // Step 12: Update Hammer quantity to 2
+    // Step 12: Update Productquantity to 2
     await cartPage.updateProductQuantity('Hammer', 2);
 
     const expectedHammerTotal = hammerPrice * 2;

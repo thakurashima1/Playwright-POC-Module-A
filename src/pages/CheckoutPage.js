@@ -68,13 +68,18 @@ class CheckoutPage {
   // Step 2: Sign in or continue with existing session
   async signInIfRequired(email, password) {
 
-    if (
-      await this.alreadyLoggedInMessage.isVisible().catch(() => false)
-    ) {
+    const billingAddressHeading = this.page.getByRole('heading', {
+      name: 'Billing Address'
+    });
+
+    // Check if Billing Address is already displayed
+    if (await billingAddressHeading.isVisible().catch(() => false)) {
+
       console.log('User is already logged in');
 
     } else {
 
+      // Login if login form is displayed
       await expect(this.emailInput).toBeVisible();
       await this.emailInput.fill(email);
 
@@ -86,20 +91,21 @@ class CheckoutPage {
 
       console.log('Login submitted');
 
-      // Verify successful login
-      await expect(this.alreadyLoggedInMessage).toBeVisible();
+      // Verify login form disappears after successful login
+      await expect(this.emailInput).toBeHidden();
+
+      console.log('Customer login successful');
     }
 
-    // Proceed to billing address
-    await expect(this.proceedToCheckoutButton).toBeVisible();
+    // Proceed to Billing Address if not already displayed
+    if (!(await billingAddressHeading.isVisible().catch(() => false))) {
 
-    await this.proceedToCheckoutButton.click();
+      await expect(this.proceedToCheckoutButton).toBeVisible();
 
-    await expect(
-      this.page.getByRole('heading', {
-        name: 'Billing Address'
-      })
-    ).toBeVisible();
+      await this.proceedToCheckoutButton.click();
+
+      await expect(billingAddressHeading).toBeVisible();
+    }
 
     console.log('Navigated to Billing Address page');
   }
@@ -134,6 +140,31 @@ class CheckoutPage {
     ).toBeVisible();
 
     console.log('Navigated to Payment page');
+  }
+
+  // Step 4A: Verify missing postal code validation
+  async verifyMissingPostalCodeValidation() {
+
+    await expect(this.postalCodeInput).toHaveValue('');
+
+    // Attempt to proceed without postal code
+    await this.proceedToCheckoutButton.click();
+
+    // Verify user remains on Billing Address page
+    await expect(
+      this.page.getByRole('heading', {
+        name: 'Billing Address'
+      })
+    ).toBeVisible();
+
+    // Verify postal code field is invalid
+    const isInvalid = await this.postalCodeInput.evaluate(
+      element => !element.checkValidity()
+    );
+
+    expect(isInvalid).toBe(true);
+
+    console.log('Missing postal code validation verified');
   }
 
   // Step 5: Select Cash on Delivery
