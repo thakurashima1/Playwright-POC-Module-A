@@ -12,6 +12,7 @@ const authFile = path.join(
 );
 
 module.exports = defineConfig({
+
     testDir: './tests',
 
     timeout: 90000,
@@ -20,7 +21,7 @@ module.exports = defineConfig({
         timeout: 15000
     },
 
-    reporter: 'list',
+    reporter: 'html',
 
     fullyParallel: false,
 
@@ -34,6 +35,7 @@ module.exports = defineConfig({
     },
 
     projects: [
+
         // A2 - Authentication setup
         {
             name: 'setup',
@@ -74,16 +76,24 @@ module.exports = defineConfig({
             testMatch: '**/A5-Task/cart-quantity-total.spec.js'
         },
 
-        // A6 - Complete checkout
+        // A6 - Complete checkout using A2 authentication
         {
             name: 'a6-checkout',
-            testMatch: '**/A6-Task/complete-checkout.spec.js'
+            testMatch: '**/A6-Task/complete-checkout.spec.js',
+            dependencies: ['setup'],
+            use: {
+                storageState: authFile
+            }
         },
 
-        // A7 - Checkout validation
+        // A7 - Checkout validation using A2 authentication
         {
             name: 'a7-checkout-validation',
-            testMatch: '**/A7-Task/checkout-validation.spec.js'
+            testMatch: '**/A7-Task/checkout-validation.spec.js',
+            dependencies: ['setup'],
+            use: {
+                storageState: authFile
+            }
         },
 
         // A8 - Parameterized login
@@ -109,5 +119,7 @@ module.exports = defineConfig({
                 serviceWorkers: 'block'
             }
         }
+
     ]
+
 });

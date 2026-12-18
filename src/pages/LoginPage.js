@@ -10,8 +10,10 @@ class LoginPage {
         this.passwordInput = page.getByTestId('password');
         this.loginButton = page.getByTestId('login-submit');
 
-        // Authenticated user menu
-        this.navMenu = page.getByTestId('nav-menu');
+        // Authenticated customer menu
+        this.navMenu = page.getByRole('button', {
+            name: /Heena QA/i
+        });
 
         // Required field validation messages
         this.emailRequiredError = page.getByText(
@@ -50,19 +52,19 @@ class LoginPage {
         );
     }
 
-    // Verify authenticated user
-    async verifyAuthenticatedUser(userName) {
-
-        // First verify successful login navigation
+    // Verify authenticated customer
+    async verifyAuthenticatedUser(userName = 'Heena QA') {
         await this.verifySuccessfulLogin();
 
-        // Verify authenticated user menu is visible
-        await expect(this.navMenu).toBeVisible({
+        const customerMenu = this.page.getByRole('button', {
+            name: new RegExp(userName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')
+        });
+
+        await expect(customerMenu).toBeVisible({
             timeout: 15000
         });
 
-        // Verify logged-in customer name
-        await expect(this.navMenu).toContainText(userName);
+        await expect(customerMenu).toContainText(userName);
     }
 
     // Verify invalid credentials
